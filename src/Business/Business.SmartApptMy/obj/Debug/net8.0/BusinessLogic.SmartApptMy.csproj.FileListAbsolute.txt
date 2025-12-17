@@ -1,0 +1,17 @@
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\obj\Debug\net8.0\BusinessLogic.SmartApptMy.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\obj\Debug\net8.0\BusinessLogic.SmartApptMy.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\obj\Debug\net8.0\BusinessLogic.SmartApptMy.AssemblyInfoInputs.cache
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\obj\Debug\net8.0\BusinessLogic.SmartApptMy.AssemblyInfo.cs
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\obj\Debug\net8.0\BusinessLogic.SmartApptMy.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\bin\Debug\net8.0\BusinessLogic.SmartApptMy.deps.json
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\bin\Debug\net8.0\BusinessLogic.SmartApptMy.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\bin\Debug\net8.0\BusinessLogic.SmartApptMy.pdb
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\bin\Debug\net8.0\Data.SmartApptMy.SQL.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\bin\Debug\net8.0\Data.SmartApptMy.SQL.pdb
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\obj\Debug\net8.0\Business.FDFDF70C.Up2Date
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\obj\Debug\net8.0\BusinessLogic.SmartApptMy.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\obj\Debug\net8.0\refint\BusinessLogic.SmartApptMy.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\obj\Debug\net8.0\BusinessLogic.SmartApptMy.pdb
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\obj\Debug\net8.0\ref\BusinessLogic.SmartApptMy.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\bin\Debug\net8.0\Common.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\bin\Debug\net8.0\Common.pdb

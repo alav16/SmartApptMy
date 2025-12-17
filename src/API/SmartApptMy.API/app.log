@@ -1,0 +1,426 @@
+[2025-12-11 16:38:52] [ERROR] [Business_BO_Service] Error for looking business : {id}
+Exception: A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: SQL Network Interfaces, error: 26 - Error Locating Server/Instance Specified)
+StackTrace:    at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, TimeoutTimer timeout, SqlConnectionString connectionOptions, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.DB.DbConnectionFactory.CreateConnectionAsync() in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\DB\IDbConnectionFactory.cs:line 28
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 46
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BusinessRepository.GetByIdAsync(Int32 id) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BusinessRepository.cs:line 42
+   at BusinessLogic.SmartApptMy.Services.Implementation.Business_BO_Service.GetByIdAsync(Int32 id) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Business_BO_Service.cs:line 55
+[2025-12-14 20:24:06] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-14 20:24:07] [ERROR] [AvailableHoursService] Error calculating available slots for date 2025-11-07
+Exception: Procedure or function 'GetHolidaysByDateRange' expects parameter '@EndDate', which was not supplied.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteReader(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteReaderAsync>b__201_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 56
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.GetHolidaysByDateRangeAsync(Int32 businessId, DateOnly startDate, DateOnly endDate) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 115
+   at BusinessLogic.SmartApptMy.Services.Implementation.AvailableHoursService.GetAvailableHoursAsync(Int32 businessId, Int32 serviceId, DateOnly date) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\AvailableHoursService.cs:line 73
+[2025-12-14 20:25:30] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-14 20:26:05] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-14 20:26:05] [ERROR] [AvailableHoursService] Error calculating available slots for date 2025-12-02
+Exception: Procedure or function 'GetHolidaysByDateRange' expects parameter '@EndDate', which was not supplied.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteReader(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteReaderAsync>b__201_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 56
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.GetHolidaysByDateRangeAsync(Int32 businessId, DateOnly startDate, DateOnly endDate) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 115
+   at BusinessLogic.SmartApptMy.Services.Implementation.AvailableHoursService.GetAvailableHoursAsync(Int32 businessId, Int32 serviceId, DateOnly date) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\AvailableHoursService.cs:line 73
+[2025-12-14 20:27:37] [INFO] [Service_BO_Service] Services have been loaded
+[2025-12-14 20:28:06] [INFO] [Service_BO_Service] Service has been found
+[2025-12-14 20:29:13] [INFO] [Service_BO_Service] Service created
+[2025-12-14 20:39:09] [INFO] [Service_BO_Service] Service created
+[2025-12-14 20:41:13] [INFO] [Service_BO_Service] Service is updated
+[2025-12-14 20:41:43] [WARNING] [Service_BO_Service] Service not found for deleteion
+[2025-12-15 11:35:46] [INFO] [Service_BO_Service] Service created
+[2025-12-15 11:36:23] [WARNING] [Service_BO_Service] Service not found for deleteion
+[2025-12-15 11:36:34] [ERROR] [Service_BO_Service] Error deleting service
+Exception: Service not found.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteNonQueryAsync(String spName, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 76
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteNonQueryAsync(String spName, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 76
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteNonQueryAsync(String spName, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 76
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.ServiceRepository.DeleteAsync(Int32 id) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\ServiceRepository.cs:line 114
+   at Business.SmartApptMy.Services.Implementation.Service_BO_Service.DeleteAsync(Int32 id) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Service_BO_Service.cs:line 157
+[2025-12-15 11:37:50] [INFO] [Service_BO_Service] Service created
+[2025-12-15 11:38:40] [WARNING] [Service_BO_Service] Service not found for deleteion
+[2025-12-15 11:39:54] [ERROR] [Service_BO_Service] Error deleting service
+Exception: Service not found.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteNonQueryAsync(String spName, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 76
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteNonQueryAsync(String spName, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 76
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteNonQueryAsync(String spName, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 76
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.ServiceRepository.DeleteAsync(Int32 id) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\ServiceRepository.cs:line 114
+   at Business.SmartApptMy.Services.Implementation.Service_BO_Service.DeleteAsync(Int32 id) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Service_BO_Service.cs:line 157
+[2025-12-15 12:15:42] [INFO] [Service_BO_Service] Service created
+[2025-12-15 12:16:03] [INFO] [Service_BO_Service] Service has been deleted
+[2025-12-15 12:23:37] [WARNING] [OpeningHours_BO_Service] Openinghours have been loaded
+[2025-12-15 12:32:57] [WARNING] [OpeningHours_BO_Service] Openinghours have been loaded
+[2025-12-15 12:33:27] [INFO] [OpeningHours_BO_Service] Opening Hour has found
+[2025-12-15 12:36:08] [INFO] [OpeningHours_BO_Service] Opening Hour has been created
+[2025-12-15 12:37:11] [ERROR] [OpeningHours_BO_Service] Error updated opening hour
+Exception: String 'string' was not recognized as a valid TimeSpan.
+StackTrace:    at System.Globalization.TimeSpanParse.TimeSpanResult.SetBadTimeSpanFailure()
+   at System.Globalization.TimeSpanParse.ProcessTerminalState(TimeSpanRawInfo& raw, TimeSpanStandardStyles style, TimeSpanResult& result)
+   at System.Globalization.TimeSpanParse.TryParseTimeSpan(ReadOnlySpan`1 input, TimeSpanStandardStyles style, IFormatProvider formatProvider, TimeSpanResult& result)
+   at System.TimeSpan.Parse(String s)
+   at BusinessLogic.SmartApptMy.Services.Implementation.OpeningHours_BO_Service.Mapper(business_OpeningHours business_OpeningHours) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\OpeningHours_BO_Service.cs:line 194
+   at BusinessLogic.SmartApptMy.Services.Implementation.OpeningHours_BO_Service.UpdateAsync(business_OpeningHours business_OpeningHours) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\OpeningHours_BO_Service.cs:line 108
+[2025-12-15 12:37:57] [INFO] [OpeningHours_BO_Service] Opening hour has been updated
+[2025-12-15 12:38:48] [WARNING] [OpeningHours_BO_Service] Opening hour not found for deleteion
+[2025-12-15 12:47:01] [INFO] [OpeningHours_BO_Service] Opening hour has been deleted
+[2025-12-15 12:48:49] [INFO] [OpeningHours_BO_Service] Opening hour has found
+[2025-12-15 12:49:20] [ERROR] [OpeningHours_BO_Service] Error
+Exception: Opening hours not found after update
+StackTrace:    at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.OpeningHoursRepository.GetByBusinessAndDayAsync(Int32 businessId, Byte dayOfWeek) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\OpeningHoursRepository.cs:line 128
+   at BusinessLogic.SmartApptMy.Services.Implementation.OpeningHours_BO_Service.GetByBusinessAndDayAsync(Int32 businessid, Byte dayOfWeek) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\OpeningHours_BO_Service.cs:line 170
+[2025-12-15 12:49:34] [INFO] [OpeningHours_BO_Service] Opening hour has found
+[2025-12-15 12:50:27] [INFO] [Holiday_BO_Service] Holidays have been loaded
+[2025-12-15 12:50:47] [INFO] [Holiday_BO_Service] Holidays have been loaded
+[2025-12-15 12:53:17] [INFO] [Holiday_BO_Service] Holidays have been loaded
+[2025-12-15 12:57:30] [INFO] [Holiday_BO_Service] Holidays have been loaded
+[2025-12-15 12:57:48] [INFO] [Holiday_BO_Service] Holiday has found
+[2025-12-15 12:57:55] [WARNING] [Holiday_BO_Service] Holiday has not found
+[2025-12-15 12:58:50] [INFO] [Holiday_BO_Service] Holiday has been created
+[2025-12-15 12:59:55] [ERROR] [Holiday_BO_Service] Error updated holiday
+Exception: The UPDATE statement conflicted with the FOREIGN KEY constraint "FK__Holiday__Busines__09A971A2". The conflict occurred in database "SmartAppt", table "core.Business", column 'BusinessId'.
+HolidayId not found
+The statement has been terminated.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteReader(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteReaderAsync>b__201_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 56
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.UpdateAsync(data_Holiday holiday) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 79
+   at BusinessLogic.SmartApptMy.Services.Implementation.Holiday_BO_Service.UpdateAsync(business_Holiday holidayBusiness) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Holiday_BO_Service.cs:line 108
+[2025-12-15 13:00:15] [ERROR] [Holiday_BO_Service] Error updated holiday
+Exception: HolidayDate
+StackTrace:    at Microsoft.Data.ProviderBase.FieldNameLookup.GetOrdinal(String fieldName)
+   at Microsoft.Data.SqlClient.SqlDataReader.GetOrdinal(String name)
+   at System.Data.DataReaderExtensions.GetDateTime(DbDataReader reader, String name)
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.<>c.<UpdateAsync>b__4_0(SqlDataReader reader) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 81
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 59
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.UpdateAsync(data_Holiday holiday) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 79
+   at BusinessLogic.SmartApptMy.Services.Implementation.Holiday_BO_Service.UpdateAsync(business_Holiday holidayBusiness) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Holiday_BO_Service.cs:line 108
+[2025-12-15 13:01:10] [ERROR] [Holiday_BO_Service] Error updated holiday
+Exception: HolidayDate
+StackTrace:    at Microsoft.Data.ProviderBase.FieldNameLookup.GetOrdinal(String fieldName)
+   at Microsoft.Data.SqlClient.SqlDataReader.GetOrdinal(String name)
+   at System.Data.DataReaderExtensions.GetDateTime(DbDataReader reader, String name)
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.<>c.<UpdateAsync>b__4_0(SqlDataReader reader) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 81
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 59
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.UpdateAsync(data_Holiday holiday) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 79
+   at BusinessLogic.SmartApptMy.Services.Implementation.Holiday_BO_Service.UpdateAsync(business_Holiday holidayBusiness) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Holiday_BO_Service.cs:line 108
+[2025-12-15 13:18:08] [ERROR] [Holiday_BO_Service] Error updated holiday
+Exception: HolidayDate
+StackTrace:    at Microsoft.Data.ProviderBase.FieldNameLookup.GetOrdinal(String fieldName)
+   at Microsoft.Data.SqlClient.SqlDataReader.GetOrdinal(String name)
+   at System.Data.DataReaderExtensions.GetDateTime(DbDataReader reader, String name)
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.<>c.<UpdateAsync>b__4_0(SqlDataReader reader) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 81
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 59
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.UpdateAsync(data_Holiday holiday) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 79
+   at BusinessLogic.SmartApptMy.Services.Implementation.Holiday_BO_Service.UpdateAsync(business_Holiday holidayBusiness) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Holiday_BO_Service.cs:line 108
+[2025-12-15 13:23:20] [INFO] [Holiday_BO_Service] Holiday has been updated
+[2025-12-15 13:30:00] [INFO] [Holiday_BO_Service] Holiday deleted
+[2025-12-15 13:31:03] [INFO] [Customer_BO_Service] Clients has been loaded
+[2025-12-15 13:31:19] [INFO] [Customer_BO_Service] Client has found
+[2025-12-15 13:32:18] [INFO] [Customer_BO_Service] Client has been created
+[2025-12-15 13:33:01] [ERROR] [Customer_BO_Service] Error updated customer
+Exception: Customer not found after update
+StackTrace:    at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.CustomerRepository.UpdateAsync(data_Customer customer) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\CustomerRepository.cs:line 99
+   at BusinessLogic.SmartApptMy.Services.Implementation.Customer_BO_Service.UpdateAsync(business_Customer customerBusiness) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Customer_BO_Service.cs:line 114
+[2025-12-15 14:38:05] [ERROR] [Customer_BO_Service] Error updated customer
+Exception: Customer not found after update
+StackTrace:    at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.CustomerRepository.UpdateAsync(data_Customer customer) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\CustomerRepository.cs:line 99
+   at BusinessLogic.SmartApptMy.Services.Implementation.Customer_BO_Service.UpdateAsync(business_Customer customerBusiness) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Customer_BO_Service.cs:line 114
+[2025-12-15 14:39:14] [INFO] [Customer_BO_Service] Customer has been updated
+[2025-12-15 14:56:59] [INFO] [Customer_BO_Service] Client has been deleted
+[2025-12-15 14:57:48] [INFO] [Business_BO_Service] Businesses begin loading
+[2025-12-15 14:57:48] [INFO] [Business_BO_Service] Businesses have been loaded
+[2025-12-15 14:58:37] [INFO] [Business_BO_Service] Business has found
+[2025-12-15 14:59:46] [INFO] [Business_BO_Service] Business has been created
+[2025-12-15 15:00:55] [ERROR] [Business_BO_Service] Error updated business
+Exception: CreatedAtUtc
+StackTrace:    at Microsoft.Data.ProviderBase.FieldNameLookup.GetOrdinal(String fieldName)
+   at Microsoft.Data.SqlClient.SqlDataReader.GetOrdinal(String name)
+   at System.Data.DataReaderExtensions.GetDateTime(DbDataReader reader, String name)
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BusinessRepository.<>c.<UpdateAsync>b__4_0(SqlDataReader reader) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BusinessRepository.cs:line 88
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 59
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BusinessRepository.UpdateAsync(data_BusinessEntity business) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BusinessRepository.cs:line 86
+   at BusinessLogic.SmartApptMy.Services.Implementation.Business_BO_Service.UpdateAsync(business_BusinessEntity business_BusinessEntity) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Business_BO_Service.cs:line 121
+[2025-12-15 15:07:49] [INFO] [Business_BO_Service] Business has been updated
+[2025-12-15 15:11:49] [INFO] [Business_BO_Service] Business has been deleted
+[2025-12-15 15:13:05] [INFO] [Booking_BO_Service] Loading all bookings
+[2025-12-15 15:13:06] [INFO] [Booking_BO_Service] Bookings are loading 
+[2025-12-15 15:13:50] [INFO] [Booking_BO_Service] Booking has found
+[2025-12-15 15:16:59] [INFO] [Booking_BO_Service] Booking has created
+[2025-12-15 15:20:01] [ERROR] [Booking_BO_Service] Booking has not created:
+Exception: The UPDATE statement conflicted with the CHECK constraint "CK__Booking__Status__60A75C0F". The conflict occurred in database "SmartAppt", table "core.Booking", column 'Status'.
+Not found
+The statement has been terminated.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteReader(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteReaderAsync>b__201_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 56
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BookingRepository_BO.UpdateAsync(data_Booking booking) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BookingRepository_BO.cs:line 101
+   at BusinessLogic.SmartApptMy.Services.Implementation.Booking_BO_Service.UpdateAsync(business_Booking business_Booking) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Booking_BO_Service.cs:line 133
+[2025-12-15 15:23:47] [ERROR] [Booking_BO_Service] Booking has not created:
+Exception: The UPDATE statement conflicted with the CHECK constraint "CK__Booking__Status__60A75C0F". The conflict occurred in database "SmartAppt", table "core.Booking", column 'Status'.
+Not found
+The statement has been terminated.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteReader(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteReaderAsync>b__201_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 56
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BookingRepository_BO.UpdateAsync(data_Booking booking) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BookingRepository_BO.cs:line 101
+   at BusinessLogic.SmartApptMy.Services.Implementation.Booking_BO_Service.UpdateAsync(business_Booking business_Booking) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Booking_BO_Service.cs:line 133
+[2025-12-15 15:23:52] [ERROR] [Booking_BO_Service] Booking has not created:
+Exception: The UPDATE statement conflicted with the CHECK constraint "CK__Booking__Status__60A75C0F". The conflict occurred in database "SmartAppt", table "core.Booking", column 'Status'.
+Not found
+The statement has been terminated.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteReader(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteReaderAsync>b__201_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 56
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BookingRepository_BO.UpdateAsync(data_Booking booking) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BookingRepository_BO.cs:line 101
+   at BusinessLogic.SmartApptMy.Services.Implementation.Booking_BO_Service.UpdateAsync(business_Booking business_Booking) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Booking_BO_Service.cs:line 133
+[2025-12-15 15:25:51] [ERROR] [Booking_BO_Service] Booking has not created:
+Exception: UpdatedAtUtc
+StackTrace:    at Microsoft.Data.ProviderBase.FieldNameLookup.GetOrdinal(String fieldName)
+   at Microsoft.Data.SqlClient.SqlDataReader.GetOrdinal(String name)
+   at System.Data.DataReaderExtensions.IsDBNull(DbDataReader reader, String name)
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BookingRepository_BO.<>c.<UpdateAsync>b__4_0(SqlDataReader reader) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BookingRepository_BO.cs:line 102
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 59
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BookingRepository_BO.UpdateAsync(data_Booking booking) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BookingRepository_BO.cs:line 101
+   at BusinessLogic.SmartApptMy.Services.Implementation.Booking_BO_Service.UpdateAsync(business_Booking business_Booking) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Booking_BO_Service.cs:line 133
+[2025-12-15 15:39:22] [ERROR] [Booking_BO_Service] Booking has not created:
+Exception: The UPDATE statement conflicted with the CHECK constraint "CK__Booking__Status__60A75C0F". The conflict occurred in database "SmartAppt", table "core.Booking", column 'Status'.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteReader(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteReaderAsync>b__201_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 56
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BookingRepository_BO.UpdateAsync(data_Booking booking) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BookingRepository_BO.cs:line 101
+   at BusinessLogic.SmartApptMy.Services.Implementation.Booking_BO_Service.UpdateAsync(business_Booking business_Booking) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\Booking_BO_Service.cs:line 133
+[2025-12-15 15:39:45] [INFO] [Booking_BO_Service] Booking updated
+[2025-12-15 15:44:32] [INFO] [Booking_BO_Service] Booking has been deleted
+[2025-12-15 15:45:45] [ERROR] [CalendarMonthlyService] Error generating calendar
+Exception: Procedure or function 'GetHolidaysByDateRange' expects parameter '@EndDate', which was not supplied.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteReader(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteReaderAsync>b__201_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 56
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.GetHolidaysByDateRangeAsync(Int32 businessId, DateOnly startDate, DateOnly endDate) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 117
+   at BusinessLogic.SmartApptMy.Services.Implementation.CalendarMonthlyService.GetCalendarMonthlyAsync(Int32 businessId, Int32 year, Int32 month) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\CalendarMonthlyService.cs:line 52
+[2025-12-15 15:45:51] [ERROR] [CalendarMonthlyService] Error generating calendar
+Exception: Procedure or function 'GetHolidaysByDateRange' expects parameter '@EndDate', which was not supplied.
+StackTrace:    at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteReader(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteReaderAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteReaderAsync>b__201_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 56
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.BaseRepository.ExecuteReaderAsync[T](String spName, Func`2 mapper, SqlParameter[] parameters) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\BaseRepository.cs:line 61
+   at Data.SmartApptMy.SQL.Services.RepositoryImplementtion.HolidayRepository.GetHolidaysByDateRangeAsync(Int32 businessId, DateOnly startDate, DateOnly endDate) in C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\Services\RepositoryImplementtion\HolidayRepository.cs:line 117
+   at BusinessLogic.SmartApptMy.Services.Implementation.CalendarMonthlyService.GetCalendarMonthlyAsync(Int32 businessId, Int32 year, Int32 month) in C:\Users\user\Desktop\SmartApptMy\src\.Business\Business.SmartApptMy\Services\Implementation\CalendarMonthlyService.cs:line 52
+[2025-12-15 15:55:38] [INFO] [CalendarMonthlyService] Successfully generated calendar
+[2025-12-15 15:58:02] [INFO] [Holiday_BO_Service] Holiday has been created
+[2025-12-15 15:58:29] [INFO] [CalendarMonthlyService] Successfully generated calendar
+[2025-12-15 15:59:32] [INFO] [OpeningHours_BO_Service] Opening Hour has been created
+[2025-12-15 15:59:40] [INFO] [CalendarMonthlyService] Successfully generated calendar
+[2025-12-15 16:00:24] [INFO] [OpeningHours_BO_Service] Opening Hour has been created
+[2025-12-15 16:00:31] [INFO] [CalendarMonthlyService] Successfully generated calendar
+[2025-12-15 16:01:54] [INFO] [CalendarMonthlyService] Successfully generated calendar
+[2025-12-15 16:27:32] [INFO] [ClientService] Bookings have found
+[2025-12-15 16:27:57] [INFO] [ClientService] Bookings have found
+[2025-12-15 16:28:30] [INFO] [ClientService] Bookings have loaded
+[2025-12-15 16:29:38] [INFO] [ClientService] Booking has cancelled
+[2025-12-15 16:35:26] [INFO] [ClientService] Booking has cancelled
+[2025-12-15 16:38:05] [INFO] [ClientService] Is updated
+[2025-12-15 16:38:40] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-15 16:38:40] [INFO] [AvailableHoursService] Working hours are : {opening.OpenTime} - {opening.CloseTime}
+[2025-12-15 16:38:40] [INFO] [AvailableHoursService] The calculate process has finished}
+[2025-12-15 16:40:25] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-15 16:40:57] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-15 16:40:57] [INFO] [AvailableHoursService] Working hours are : {opening.OpenTime} - {opening.CloseTime}
+[2025-12-15 16:40:57] [INFO] [AvailableHoursService] The calculate process has finished}
+[2025-12-15 16:42:48] [INFO] [Booking_BO_Service] Booking has created
+[2025-12-15 16:43:18] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-15 16:43:18] [INFO] [AvailableHoursService] Working hours are : {opening.OpenTime} - {opening.CloseTime}
+[2025-12-15 16:43:18] [INFO] [AvailableHoursService] The calculate process has finished}
+[2025-12-15 16:43:55] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-15 16:43:55] [INFO] [AvailableHoursService] Working hours are : {opening.OpenTime} - {opening.CloseTime}
+[2025-12-15 16:43:55] [INFO] [AvailableHoursService] The calculate process has finished}
+[2025-12-15 16:54:34] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-15 16:54:35] [INFO] [AvailableHoursService] Working hours are : {opening.OpenTime} - {opening.CloseTime}
+[2025-12-15 16:54:35] [INFO] [AvailableHoursService] The calculate process has finished}
+[2025-12-15 16:55:12] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-15 16:55:12] [INFO] [AvailableHoursService] Working hours are : {opening.OpenTime} - {opening.CloseTime}
+[2025-12-15 16:55:12] [INFO] [AvailableHoursService] The calculate process has finished}
+[2025-12-15 16:56:34] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-15 16:57:30] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-15 16:57:30] [INFO] [AvailableHoursService] Working hours are : {opening.OpenTime} - {opening.CloseTime}
+[2025-12-15 16:57:30] [INFO] [AvailableHoursService] The calculate process has finished}
+[2025-12-15 17:00:56] [INFO] [AvailableHoursService] Begin sarching for available hourse
+[2025-12-15 17:00:57] [INFO] [AvailableHoursService] Working hours are : {opening.OpenTime} - {opening.CloseTime}
+[2025-12-15 17:00:57] [INFO] [AvailableHoursService] The calculate process has finished}

@@ -1,0 +1,15 @@
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\obj\Debug\net8.0\Data.SmartApptMy.SQL.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\obj\Debug\net8.0\Data.SmartApptMy.SQL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\obj\Debug\net8.0\Data.SmartApptMy.SQL.AssemblyInfoInputs.cache
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\obj\Debug\net8.0\Data.SmartApptMy.SQL.AssemblyInfo.cs
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\obj\Debug\net8.0\Data.SmartApptMy.SQL.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\bin\Debug\net8.0\Data.SmartApptMy.SQL.deps.json
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\bin\Debug\net8.0\Data.SmartApptMy.SQL.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\bin\Debug\net8.0\Data.SmartApptMy.SQL.pdb
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\obj\Debug\net8.0\Data.SmartApptMy.SQL.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\obj\Debug\net8.0\refint\Data.SmartApptMy.SQL.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\obj\Debug\net8.0\Data.SmartApptMy.SQL.pdb
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\obj\Debug\net8.0\ref\Data.SmartApptMy.SQL.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\bin\Debug\net8.0\Common.dll
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\bin\Debug\net8.0\Common.pdb
+C:\Users\user\Desktop\SmartApptMy\src\.Data\Data.SmartApptMy.SQL\obj\Debug\net8.0\Data.Sma.12180C91.Up2Date
